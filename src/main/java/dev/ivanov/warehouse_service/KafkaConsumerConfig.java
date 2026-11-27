@@ -4,6 +4,7 @@ import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.common.serialization.StringDeserializer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.kafka.annotation.EnableKafka;
 import org.springframework.kafka.config.ConcurrentKafkaListenerContainerFactory;
 import org.springframework.kafka.core.ConsumerFactory;
 import org.springframework.kafka.core.DefaultKafkaConsumerFactory;
@@ -13,6 +14,7 @@ import tools.jackson.databind.json.JsonMapper;
 import java.util.HashMap;
 import java.util.Map;
 
+@EnableKafka        //Говорим спрингу что используются кафка лисенеры
 @Configuration
 public class KafkaConsumerConfig {
 
@@ -37,6 +39,7 @@ public class KafkaConsumerConfig {
             ConsumerFactory<String, Order> consumerFactory
     ) {
         var  containerFactory = new ConcurrentKafkaListenerContainerFactory<String, Order>();
+        containerFactory.setConcurrency(3);
         containerFactory.setConsumerFactory(consumerFactory);
         return containerFactory;
     }
